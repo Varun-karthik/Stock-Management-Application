@@ -1,0 +1,103 @@
+<mvc:View 
+            xmlns:mvc="sap.ui.core.mvc" 
+            xmlns="sap.m" 
+          controllerName="project4.controller.Products"
+          xmlns:core="sap.ui.core"
+          displayBlock="true">
+
+    <Page id="page" title="{i18n>title}" 
+          busy="{products>/busy}" 
+          busyIndicatorDelay="0">
+
+
+        <IconTabBar id="iconTabBar" select=".onChange">
+            <items>
+                <IconTabFilter key="All" text="Products" icon="sap-icon://product" 
+                               count="{products>/Counts/Total}" />
+                <IconTabSeparator />
+                <IconTabFilter key="Ok" text="Plenty In Stock" icon="sap-icon://message-success" 
+                               iconColor="Positive" count="{products>/Counts/Ok}" />
+                <IconTabSeparator />
+                <IconTabFilter key="Average" text="Shortage" icon="sap-icon://message-warning" 
+                               iconColor="Critical" count="{products>/Counts/Average}" />
+                <IconTabSeparator />
+                <IconTabFilter key="OutOfStock" text="Out of Stock" icon="sap-icon://decline" 
+                               iconColor="Negative" count="{products>/Counts/OutOfStock}" />
+                <IconTabSeparator />
+                <IconTabFilter key="Selecteditems" text="Selected Items" icon="sap-icon://bookmark"
+                             iconColor="Marker" count="{products>/Counts/Selecteditems}"></IconTabFilter>
+                <IconTabSeparator />
+                <IconTabFilter key="NonSelecteditems" text="Non Selected Items" icon="sap-icon://bookmark-2" 
+                iconColor="Positive" count="{products>/Counts/NotSelecteditems}"></IconTabFilter>
+            </items>
+
+            <content>
+                <Table
+                    id="productsTable"
+                    mode="MultiSelect"
+                    growing="true"
+                    growingThreshold="100"
+                    growingScrollToLoad="true"
+                    
+                    updateFinished=".onTableUpdateFinished"
+                    items="{products>/Products}">
+
+                    <headerToolbar>
+                    <Toolbar>
+                        <Title text="Products" level="H4" />
+                        <ToolbarSpacer />
+                        <SearchField width="250px" liveChange="onSearch" placeholder="Search products..." />
+                        <Button text="Download" type="Emphasized" press="Download"></Button>
+                    </Toolbar>
+                     </headerToolbar>
+
+                    <columns>
+                        <Column ><Title level="H6" text="Product ID" /></Column>
+                        <Column ><Title level="H6" text="Product Name" /></Column>
+                        <Column ><Title level="H6" text="Unit Price" /></Column>
+                        <Column ><Title level="H6" text="Quantity per Unit" /></Column>
+                        <Column ><Title level="H6" text="Units on Order" /></Column>
+                        <Column ><Title level="H6" text="Units in Stock" /></Column>
+                    </columns>
+
+                    <items>
+                        <ColumnListItem press="Navigation" type="Navigation" >
+                            <cells>
+                                <Text text="{products>ProductID}" />
+                                <Text text="{products>ProductName}" />
+                                <Text text="{products>UnitPrice}" />
+                                <Text text="{products>QuantityPerUnit}" />
+                                <Text text="{products>UnitsOnOrder}"  />
+                                <ObjectStatus
+                                    text="{products>UnitsInStock}" 
+                                    state="{
+                                        path: 'products>UnitsInStock',
+                                        formatter: '.formatter.formatStockState'
+                                        
+                                    }"/>
+                            </cells>
+                        </ColumnListItem>
+                    </items>
+                </Table>
+            </content>
+        </IconTabBar>
+
+        <footer>
+            <OverflowToolbar>
+                <ToolbarSpacer />
+                <Button 
+                    text="Order" 
+                    press=".Order" 
+                    type="Accept" 
+                    icon="sap-icon://cart" />
+                <Button 
+                    text="Remove" 
+                    press=".Remove" 
+                    type="Reject" 
+                    icon="sap-icon://delete" />
+            </OverflowToolbar>
+        </footer>
+
+    </Page>
+
+</mvc:View>

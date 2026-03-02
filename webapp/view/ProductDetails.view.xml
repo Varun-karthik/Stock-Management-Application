@@ -1,0 +1,184 @@
+<mvc:View xmlns:core="sap.ui.core" controllerName="project4.controller.ProductDetails"
+    displayBlock="true"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns:l="sap.ui.layout.form"
+    xmlns="sap.m">
+    <Page title="Product Details"  showNavButton="true" navButtonPress="navButton">
+    <content>
+	<l:SimpleForm class="sapUiSmallMargin" >
+    <FlexBox
+				alignItems="Start"
+				justifyContent="SpaceBetween">
+				<Panel backgroundDesign="Transparent" >
+					<ObjectAttribute
+						title="Product ID"
+						text="{products>ProductID}"/>
+					<ObjectAttribute
+						title="Unit Price"
+						text="{products>UnitPrice} EUR"/>
+				</Panel>
+				<Panel backgroundDesign="Transparent">
+					<ObjectNumber
+						id="objectHeader"
+						unit="{products>UnitsInStock}PC"
+						textAlign="End"
+						state="{
+                        path: 'products>UnitsInStock',
+                        formatter: '.formatter.formatStockState'}">
+					</ObjectNumber>
+					
+					<ProgressIndicator
+                    percentValue="{products>UnitsInStock}"
+                    displayValue="{products>UnitsInStock}"
+                    showValue="true"
+                    state="{
+                        path: 'products>UnitsInStock',
+                        formatter: '.formatter.formatStockState'
+                        }"
+                    width="300px" />
+				</Panel>
+			</FlexBox>
+</l:SimpleForm>
+
+<Panel backgroundDesign="Transparent" headerText="Supplier Details">
+            <content>
+                <l:SimpleForm
+                class="sapUiSmallMarginMargin"
+                    maxContainerCols="2"
+                    editable="false"
+                    layout="ResponsiveGridLayout"
+                    labelSpanL="3"
+                    labelSpanM="3"
+                    emptySpanL="4"
+                    emptySpanM="4"
+                    columnsL="1"
+                    columnsM="1">
+                    
+                        <!-- Column 1 -->
+    <Label text="Company  " />
+    <Text text="{products>/Supplier/CompanyName}" />
+
+    <Label text="Contact" />
+    <Text text="{products>/Supplier/ContactName}" />
+
+    <Label text="Phone" />
+    <Text text="{products>/Supplier/Phone}" />
+
+    <!-- Column 2 -->
+    <Label text="City" />
+    <Text text="{products>/Supplier/City}" />
+
+    <Label text="Country" />
+    <Text text="{products>/Supplier/Country}" />
+
+                </l:SimpleForm>
+            </content>
+        </Panel>
+
+
+
+
+
+<Panel
+                    class="sapUiSmallMargin"
+                    headerText="Comments">
+                    
+                    <content>
+                        <FeedInput id="commentInput" post=".onPostComment"/>
+                        <List visible="true"
+                           items="{products>/Comments}"
+                          id="commentList"
+                           >
+                            <CustomListItem >
+                        <VBox >
+                            <Text text="{products>text}" />
+                            <Label text="Comment.{products>date}" />
+                        </VBox>
+                    </CustomListItem>
+                    </List>
+                   
+                    </content>
+                    
+                </Panel>
+
+</content>
+    </Page>
+</mvc:View>
+
+
+<!-- <Panel class="sapUiNoContentPadding" headerText="Supplier Details">
+<l:SimpleForm
+    
+    layout="ResponsiveGridLayout"
+    columnsXL="2"
+    columnsL="2"
+    columnsM="2"
+    labelSpanXL="4"
+    labelSpanL="4"
+    labelSpanM="4"
+    class="sapUiTinyMargin">
+    
+
+    Column 1
+    <Label text="Company  " />
+    <Text text="{products>/Supplier/CompanyName}" />
+
+    <Label text="Contact" />
+    <Text text="{products>/Supplier/ContactName}" />
+
+    <Label text="Phone" />
+    <Text text="{products>/Supplier/Phone}" />
+
+    Column 2
+    <Label text="City" />
+    <Text text="{products>/Supplier/City}" />
+
+    <Label text="Country" />
+    <Text text="{products>/Supplier/Country}" />
+
+</l:SimpleForm>
+</Panel> -->
+
+   
+    <!-- <Label text=""/> -->
+    <!-- <HBox >
+    <core:Icon src="sap-icon://customer"></core:Icon>
+    <TextArea id="commentInput" width="90%" placeholder="Write a comment..." />
+    <Button icon="sap-icon://paper-plane" press=".onPostComment" />
+    </HBox> -->
+    
+    <!-- <FeedInput
+		post=".onPostComment"
+        id="commentInput"
+		showIcon="true" > -->
+	<!--  </FeedInput> -->
+    <!-- <Label text=""></Label>
+    <Text text="No Comments" textAlign="Center" id="nocomments" visible="true" />
+    <Label text=""/> -->
+    <!-- <List items="{products>/Comments}" visible="false" id="commentList" >
+    
+         <CustomListItem >
+            <VBox >
+                <Text text="{products>text}" />
+                <Text text="{products>date}" />
+            </VBox>
+        </CustomListItem> 
+    </List>  -->
+
+    
+
+    <!-- <ProgressIndicator
+       percentValue="{products>UnitsInStock}"
+       state="{
+        path: 'products>UnitsInStock',
+        formatter: '.formatter.formatStockState'
+        }"
+        displayValue="{products>UnitsInStock}"
+        showValue="true"
+        width="40%" />
+
+    -->
+    
+
+    
+    
